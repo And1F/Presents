@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="gsw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alles Gueti Ryan 🏁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;1,800;1,900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root{
+    --paper:#F2F0EB;
+    --ink:#141414;
+    --red:#D5001C;
+    --red-dark:#A30015;
+    --yellow:#FFC800;
+    --muted:#6B6B6B;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(255,200,0,.12), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(213,0,28,.10), transparent 45%),
+      repeating-linear-gradient(-45deg, rgba(20,20,20,.025) 0 2px, transparent 2px 14px),
+      var(--paper);
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100dvh;
+    padding:24px 16px;
+    overflow-x:hidden;
+  }
+  /* checkered flag strip = signature motif */
+  .checker{
+    height:16px;width:100%;
+    background:
+      repeating-conic-gradient(var(--ink) 0% 25%, #fff 0% 50%) 0 0 / 16px 16px;
+  }
+  .page{
+    display:none;
+    width:100%;
+    max-width:580px;
+    background:var(--card);
+    border:2px solid var(--ink);
+    border-radius:18px;
+    box-shadow:8px 8px 0 var(--ink), 8px 8px 0 2px rgba(20,20,20,.15);
+    overflow:hidden;
+    animation:slideIn .4s cubic-bezier(.2,.9,.3,1.2) both;
+  }
+  .page.active{display:block}
+  @keyframes slideIn{
+    from{opacity:0;transform:translateY(24px) rotate(-.5deg)}
+    to{opacity:1;transform:translateY(0) rotate(0)}
+  }
+  .inner{padding:30px 24px 28px}
+  @media(min-width:600px){.inner{padding:40px 40px 36px}}
+  h1{
+    font-family:'Archivo',sans-serif;
+    font-style:italic;font-weight:900;
+    font-size:clamp(32px,7.5vw,48px);
+    line-height:1.05;
+    letter-spacing:-.01em;
+    margin-bottom:16px;
+  }
+  h2{
+    font-family:'Archivo',sans-serif;
+    font-style:italic;font-weight:800;
+    font-size:clamp(22px,5.5vw,30px);
+    line-height:1.1;
+    margin-bottom:12px;
+  }
+  .hl{
+    background:linear-gradient(transparent 55%, var(--yellow) 55% 92%, transparent 92%);
+    padding:0 4px;
+    white-space:nowrap;
+  }
+  p{font-size:16px;line-height:1.6;color:#333;margin-bottom:12px}
+  .btn{
+    display:inline-block;
+    font-family:'Archivo',sans-serif;
+    font-style:italic;font-weight:800;
+    font-size:17px;
+    background:linear-gradient(180deg, var(--red), var(--red-dark));
+    color:#fff;
+    border:2px solid var(--ink);
+    border-radius:12px;
+    padding:14px 24px;
+    cursor:pointer;
+    box-shadow:4px 4px 0 var(--ink);
+    transition:transform .12s, box-shadow .12s;
+    margin-top:12px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
+  .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+  .btn:disabled{
+    background:#ccc;color:#777;cursor:not-allowed;
+    box-shadow:4px 4px 0 #999;transform:none;
+  }
+  .btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+  .big-emoji{font-size:56px;margin-bottom:10px}
+
+  /* voucher ticket */
+  .voucher{
+    position:relative;
+    border:2px solid var(--ink);
+    border-radius:14px;
+    background:
+      repeating-linear-gradient(-45deg, rgba(213,0,28,.05) 0 8px, transparent 8px 22px),
+      #FFF8E6;
+    padding:20px 20px 18px;
+    margin:4px 0 16px;
+    box-shadow:4px 4px 0 rgba(20,20,20,.12);
+    overflow:hidden;
+  }
+  .voucher::before,.voucher::after{
+    content:"";position:absolute;top:50%;
+    width:26px;height:26px;border-radius:50%;
+    background:var(--card);border:2px solid var(--ink);
+    transform:translateY(-50%);
+  }
+  .voucher::before{left:-15px}
+  .voucher::after{right:-15px}
+  .voucher .label{
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);font-weight:700;
+  }
+  .voucher .title{
+    font-family:'Archivo',sans-serif;font-style:italic;font-weight:900;
+    font-size:clamp(21px,5.2vw,28px);color:var(--red);
+    margin:5px 0 3px;
+  }
+  .voucher .barcode{
+    margin-top:12px;height:26px;
+    background:repeating-linear-gradient(90deg,
+      var(--ink) 0 2px, transparent 2px 5px,
+      var(--ink) 5px 6px, transparent 6px 11px,
+      var(--ink) 11px 14px, transparent 14px 17px);
+    opacity:.8;
+  }
+  #map{
+    height:240px;width:100%;
+    border:2px solid var(--ink);border-radius:12px;
+    margin:12px 0 6px;
+    z-index:0;
+    box-shadow:3px 3px 0 rgba(20,20,20,.12);
+  }
+  .map-hint{font-size:13px;color:var(--muted)}
+  .pin{
+    font-size:26px;line-height:1;
+    filter:drop-shadow(1px 2px 1px rgba(0,0,0,.35));
+    transform:translateY(-4px);
+  }
+
+  /* fake terms */
+  .terms{
+    background:#F6F5F1;
+    border:1.5px solid #d8d6cf;
+    border-left:5px solid var(--red);
+    border-radius:10px;
+    padding:16px 18px;margin:12px 0;
+    font-size:14.5px;line-height:1.6;color:#333;
+  }
+  .terms b{color:var(--red);font-family:'Archivo',sans-serif;font-style:italic}
+  .sig-label{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    font-weight:700;color:var(--muted);margin:16px 0 6px;
+  }
+  #sigpad{
+    width:100%;height:130px;
+    background:
+      linear-gradient(transparent 96px, rgba(20,20,20,.25) 96px 97px, transparent 97px),
+      #fff;
+    border:2px solid var(--ink);border-radius:12px;
+    touch-action:none;
+    cursor:crosshair;
+    display:block;
+    box-shadow:inset 2px 2px 6px rgba(0,0,0,.06);
+  }
+  .sig-row{display:flex;gap:12px;align-items:center;margin-top:8px}
+  .link-btn{
+    background:none;border:none;color:var(--muted);
+    font-family:inherit;font-size:13px;text-decoration:underline;
+    cursor:pointer;padding:4px;
+  }
+  .link-btn:hover{color:var(--ink)}
+
+  /* checkbox */
+  .gag-check{
+    display:flex;gap:10px;align-items:flex-start;
+    font-size:15px;color:#333;margin-bottom:12px;cursor:pointer;
+    background:#FFF8E6;border:1.5px dashed var(--yellow);
+    border-radius:10px;padding:10px 12px;
+  }
+  .gag-check input{width:18px;height:18px;accent-color:var(--red);margin-top:1px;flex:none}
+
+  /* confetti canvas */
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:999}
+  @media (prefers-reduced-motion: reduce){
+    .page{animation:none}
+    #confetti{display:none}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- ============ PAGE 1 ============ -->
+<section class="page active" id="p1">
+  <div class="checker"></div>
+  <div class="inner" style="text-align:center">
+    <div class="big-emoji">🥳🎂🎈</div>
+    <!-- TEXT P1 -->
+    <h1>Alles Gueti zum Geburtstag <span class="hl">Ryan</span>!</h1>
+    <button class="btn" onclick="go(2)">Witer zum Gschenk →</button>
+  </div>
+  <div class="checker"></div>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="page" id="p2">
+  <div class="checker"></div>
+  <div class="inner">
+    <!-- TEXT P2 -->
+    <p>Ehrlichgseit: I ha nid gwüsst, was dier schenke sött.</p>
+    <label class="gag-check">
+      <input type="checkbox">
+      <span>Wär es 24er-Pack Energy Drinks oder so e Option gsi?</span>
+    </label>
+    <p>Ha das cool gfunde und i hoffe du hesch Freud dra :)</p>
+    <button class="btn" onclick="go(3)">Gschänk uspacke 🎁</button>
+  </div>
+  <div class="checker"></div>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="page" id="p3">
+  <div class="checker"></div>
+  <div class="inner">
+    <div class="voucher">
+      <div class="label">Offizielle Gutschii · Nr. 001</div>
+      <!-- TEXT P3 -->
+      <div class="title">1× Go-Kart fahre 🏎️</div>
+      <p style="margin:0;font-size:15px">Standort: <b>dini Wahl</b></p>
+      <div class="barcode"></div>
+    </div>
+    <div id="map"></div>
+    <p class="map-hint">Pins azeige, was zur Uswahl staht.</p>
+    <button class="btn" onclick="go(4)">Gschäftsbedingige</button>
+  </div>
+  <div class="checker"></div>
+</section>
+
+<!-- ============ PAGE 4 ============ -->
+<section class="page" id="p4">
+  <div class="checker"></div>
+  <div class="inner">
+    <h2>Gschäftsbedingige 📜</h2>
+    <!-- TEXT P4 -->
+    <div class="terms">
+      <p><b>§1</b> Ich chan alles organisiere.</p>
+      <p><b>§2</b> Beda und Fabio chömmend sicher au mit.</p>
+      <p><b>§3</b> Erst nach de Prüfige ilösbar.</p>
+      <p style="margin-bottom:0"><b>§4</b> Falls du kei Lust druf hesch, chani dier was anderes schenke.</p>
+    </div>
+    <div class="sig-label">Unterschrift</div>
+    <canvas id="sigpad"></canvas>
+    <div class="sig-row">
+      <button class="btn" id="acceptBtn" disabled onclick="go(5)">Akzeptiere ✍️</button>
+      <button class="link-btn" onclick="clearSig()">namal</button>
+    </div>
+  </div>
+  <div class="checker"></div>
+</section>
+
+<!-- ============ PAGE 5 ============ -->
+<section class="page" id="p5">
+  <div class="checker"></div>
+  <div class="inner" style="text-align:center">
+    <div class="big-emoji">🏁</div>
+    <!-- TEXT P5 -->
+    <h2>Wünsch der na en schöne Geburtstag!</h2>
+    <p>Und sorry, dass i so früeh ha müesse gah 😅</p>
+    <p style="font-size:24px">🎂🏎️💨</p>
+  </div>
+  <div class="checker"></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* ---------- navigation ---------- */
+let mapInited = false;
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg = document.getElementById('p'+n);
+  pg.classList.remove('active'); void pg.offsetWidth;
+  pg.classList.add('active');
+  window.scrollTo(0,0);
+  if(n===3 && !mapInited){ initMap(); mapInited = true; }
+  if(n===5){ burst(); setTimeout(burst, 500); }
+}
+
+/* ---------- confetti burst on load ---------- */
+setTimeout(burst, 400);
+
+/* ---------- map ---------- */
+/* Standort: [lat, lng, name] — Näme aapasse falls nötig */
+const spots = [
+  [47.476190, 8.702932, "Kartbahn Winterthur"],
+  [47.426183, 8.368031, "Kartbahn Spreitenbach"],
+  [47.189845, 8.457400, "Kartbahn Rotkreuz/Zug"]
+];
+function initMap(){
+  const el = document.getElementById('map');
+  if(typeof L === 'undefined'){
+    el.style.height='auto'; el.style.border='none'; el.style.boxShadow='none';
+    el.innerHTML = '<ul style="font-size:15px;line-height:1.8;padding-left:20px">'
+      + spots.map(s=>'<li>🏎️ '+s[2]+'</li>').join('') + '</ul>';
+    return;
+  }
+  const map = L.map('map',{scrollWheelZoom:false});
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    attribution:'© OpenStreetMap'
+  }).addTo(map);
+  const kartIcon = L.divIcon({
+    className:'', html:'<div class="pin">📍</div>',
+    iconSize:[26,26], iconAnchor:[13,26], popupAnchor:[0,-26]
+  });
+  const group = [];
+  spots.forEach(([lat,lng,name])=>{
+    group.push(L.marker([lat,lng],{icon:kartIcon}).addTo(map).bindPopup('🏎️ '+name));
+  });
+  map.fitBounds(L.featureGroup(group).getBounds().pad(0.3));
+  setTimeout(()=>map.invalidateSize(), 100);
+}
+
+/* ---------- signature pad ---------- */
+const sig = document.getElementById('sigpad');
+const acceptBtn = document.getElementById('acceptBtn');
+let sctx, drawing=false, hasInk=false;
+function sizeSig(){
+  const r = sig.getBoundingClientRect();
+  if(r.width===0) return;
+  const dpr = window.devicePixelRatio||1;
+  sig.width = r.width*dpr; sig.height = r.height*dpr;
+  sctx = sig.getContext('2d');
+  sctx.scale(dpr,dpr);
+  sctx.lineWidth=2.5; sctx.lineCap='round'; sctx.strokeStyle='#141414';
+}
+new ResizeObserver(sizeSig).observe(sig);
+function pos(e){
+  const r = sig.getBoundingClientRect();
+  return [e.clientX-r.left, e.clientY-r.top];
+}
+sig.addEventListener('pointerdown',e=>{
+  e.preventDefault(); sig.setPointerCapture(e.pointerId);
+  drawing=true; const [x,y]=pos(e);
+  sctx.beginPath(); sctx.moveTo(x,y);
+});
+sig.addEventListener('pointermove',e=>{
+  if(!drawing) return;
+  const [x,y]=pos(e);
+  sctx.lineTo(x,y); sctx.stroke();
+  if(!hasInk){ hasInk=true; acceptBtn.disabled=false; }
+});
+['pointerup','pointercancel'].forEach(ev=>
+  sig.addEventListener(ev,()=>drawing=false));
+function clearSig(){
+  sctx.clearRect(0,0,sig.width,sig.height);
+  hasInk=false; acceptBtn.disabled=true;
+}
+
+/* ---------- confetti ---------- */
+const cv = document.getElementById('confetti');
+const cctx = cv.getContext('2d');
+let parts=[], rafId=null;
+function sizeConf(){ cv.width=innerWidth; cv.height=innerHeight; }
+sizeConf(); addEventListener('resize', sizeConf);
+const colors=['#D5001C','#FFC800','#141414','#FFFFFF','#2A9D8F'];
+function burst(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for(let i=0;i<90;i++){
+    parts.push({
+      x:innerWidth/2, y:innerHeight*0.35,
+      vx:(Math.random()-0.5)*10, vy:Math.random()*-9-3,
+      s:Math.random()*7+4, r:Math.random()*Math.PI,
+      vr:(Math.random()-0.5)*0.25,
+      c:colors[Math.floor(Math.random()*colors.length)],
+      life:120+Math.random()*60
+    });
+  }
+  if(!rafId) tick();
+}
+function tick(){
+  cctx.clearRect(0,0,cv.width,cv.height);
+  parts = parts.filter(p=>p.life>0 && p.y<innerHeight+20);
+  parts.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.25; p.vx*=0.99;
+    p.r+=p.vr; p.life--;
+    cctx.save();
+    cctx.translate(p.x,p.y); cctx.rotate(p.r);
+    cctx.fillStyle=p.c;
+    cctx.globalAlpha=Math.min(1,p.life/40);
+    cctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6);
+    cctx.restore();
+  });
+  rafId = parts.length ? requestAnimationFrame(tick) : null;
+}
+</script>
+</body>
+</html>
