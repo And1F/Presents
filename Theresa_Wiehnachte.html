@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" data-o="">
+<meta name="viewport" content="width=device-width, initial-scale=1" data-o="">
+<title data-o="">Frohe Weihnachten</title>
+<meta name="claude:search" content="A festive one-page Christmas website in German: a painted snowy village at night with a decorated tree, falling snow and a countdown to Christmas, followed by a Christmas letter on a card. The letter text can be written straight into the page and downloaded as a new file. It looks like a storybook holiday card in midnight blue, cranberry red and gold." data-o="">
+<meta name="description" content="Frohe Weihnachten! Ein Weihnachtsbrief von uns an euch." data-o="">
+<link rel="preconnect" href="https://fonts.googleapis.com" data-o="">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" data-o="">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Fraunces:opsz,wght@9..144,600&amp;family=Nunito+Sans:wght@400;700&amp;display=swap" rel="stylesheet" data-o="">
+<style data-o="">
+:root{color-scheme:light;--red:#8a1824;--red2:#5a0e17;--gold:#f6d47a;--gold2:#d9a443;--ink:#2a1a1c;--night:#071530}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--red);color:var(--ink);font:18px/1.7 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+[data-e]{white-space:pre-line}
+[data-e]:empty{display:none}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;background:var(--night);overflow:hidden;padding:clamp(48px,9vh,110px) 16px 120px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 100%}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(4,12,32,.7),rgba(4,12,32,.15) 45%,transparent 60%);z-index:1}
+.hero>*{position:relative;z-index:3}
+.pre{font-size:clamp(17px,1.8vw,21px);letter-spacing:.02em;margin:0;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+h1{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(54px,14vw,168px);line-height:1;margin:.05em 0 .15em;color:var(--gold);text-shadow:0 0 30px rgba(246,212,122,.45),0 4px 18px rgba(0,0,0,.55)}
+.cd{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 18px;padding:12px 26px;border-radius:40px;background:rgba(7,21,48,.55);border:1px solid rgba(246,212,122,.45)}
+.cd b{font-family:Fraunces,Georgia,serif;font-size:28px;color:var(--gold);font-variant-numeric:tabular-nums}
+.cd span{font-size:16px}.cd i{font-style:normal}
+.cd .now{display:none;font-family:Fraunces,Georgia,serif;font-size:24px;color:var(--gold)}
+.cd.xmas>:not(.now){display:none}.cd.xmas .now{display:inline}
+.down{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:26px;background:var(--red);color:#fff;font-weight:700;white-space:nowrap;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.35);border:1px solid rgba(246,212,122,.6)}
+.down:hover{background:#a01f2d}
+.down svg{width:14px;height:14px}
+.snow{position:absolute;inset:0;z-index:2;pointer-events:none}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(40px,105svh,0)}}
+
+/* letter */
+.letter{padding:clamp(56px,9vw,110px) 16px;background:radial-gradient(circle,rgba(255,255,255,.07) 1.5px,transparent 2px) 0 0/28px 28px,radial-gradient(circle,rgba(246,212,122,.08) 1.5px,transparent 2px) 14px 14px/28px 28px,var(--red)}
+.card{position:relative;max-width:760px;margin:0 auto;background:#fff;border-radius:6px;padding:clamp(36px,6vw,72px) clamp(24px,6vw,72px) clamp(40px,6vw,64px);box-shadow:0 20px 60px rgba(40,0,8,.45);outline:2px solid var(--gold2);outline-offset:-14px}
+.card .sprig{display:block;width:120px;height:auto;margin:-8px auto 18px}
+.card h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(32px,4.5vw,46px);line-height:1.1;color:var(--red);text-align:center;margin:0 0 28px}
+.card .text{margin:0}
+.card .sign{font-family:"Great Vibes",cursive;font-size:clamp(36px,5vw,48px);line-height:1.15;color:var(--red);margin:32px 0 0;text-align:right}
+
+footer{background:var(--red2);color:#f2cdd1;text-align:center;padding:24px 16px;font-size:15px}
+footer p{margin:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Bearbeiten-Modus: Seite mit ?edit am Ende der Adresse öffnen */
+.bar{display:none}
+.editing .bar{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:calc(100% - 32px);background:#1b1416;color:#fff;border-radius:28px;padding:6px 6px 6px 18px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:15px}
+.bar button{font:700 16px "Nunito Sans",system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:22px;border:0;cursor:pointer;background:var(--gold);color:#1b1416}
+.editing [data-e]{outline:2px dashed var(--gold2);outline-offset:5px;cursor:text}
+.editing [data-e]:focus{outline-style:solid}
+.editing [data-e]:empty{display:block;min-height:1.2em}
+
+@media(max-width:600px){body{font-size:17px}.hero img{object-position:88% 100%}.cd{padding:10px 18px}.cd b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="page">
+
+<header class="hero">
+  <img src="hero.jpg" alt="Ein verschneites Dorf bei Nacht mit leuchtenden Fenstern, Lichterketten und einem grossen geschmückten Weihnachtsbaum mit Geschenken">
+  <div class="snow" aria-hidden="true"></div>
+
+  <!-- ✏️ TEXT HIER ÄNDERN: grosser Titel -->
+  <h1 data-e="1">Frohe Weihnachten</h1>
+
+  <div class="cd" id="cd">
+    <span><b id="cd-d">0</b> <i id="l-d">Tage</i></span>
+    <span><b id="cd-h">0</b> <i id="l-h">Stunden</i></span>
+    <span><b id="cd-m">0</b> <i id="l-m">Minuten</i></span>
+    <span>bis Weihnachten</span>
+    <span class="now">Es ist Weihnachten!</span>
+  </div>
+
+  <a class="down" href="#letter">Schau mal hier
+    <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a>
+</header>
+
+<main class="letter" id="letter">
+  <article class="card">
+    <svg class="sprig" viewBox="0 0 120 50" aria-hidden="true">
+      <path d="M60 30C44 14 22 10 6 18C20 22 30 32 34 44C42 36 52 32 60 30Z" fill="#1f5a3a"></path>
+      <path d="M60 30C44 14 22 10 6 18C26 20 44 25 60 30Z" fill="#2f7a4f"></path>
+      <path d="M60 30C76 14 98 10 114 18C100 22 90 32 86 44C78 36 68 32 60 30Z" fill="#1f5a3a"></path>
+      <path d="M60 30C76 14 98 10 114 18C94 20 76 25 60 30Z" fill="#2f7a4f"></path>
+      <circle cx="53" cy="32" r="7" fill="#b3202e"></circle><circle cx="67" cy="32" r="7" fill="#b3202e"></circle><circle cx="60" cy="24" r="7" fill="#c92a39"></circle>
+      <g fill="#fff" opacity=".6"><circle cx="51" cy="30" r="1.8"></circle><circle cx="65" cy="30" r="1.8"></circle><circle cx="58" cy="22" r="1.8"></circle></g>
+    </svg>
+
+    <!-- ✏️ TEXT HIER ÄNDERN: Überschrift des Briefs -->
+    <h2 data-e="1">Liebe Theresel</h2>
+
+    <!-- ✏️ TEXT HIER ÄNDERN: dein Brief. Leerzeilen zwischen Absätzen bleiben erhalten. -->
+    <p class="text" data-e="">Es het mer richtig Leid tue, woni ghört han, dass du a Wiehnachte allei bisch. Cha mer vorstelle, dass das nid so cool isch au wenn du gseit hesch es stört dich nid gross. 
+
+Ha denkt selbst wenn du allei bisch hesch wenigstens es Gschenkli zum Uspacke. Isch zwar nid ganzs s'gliche, aber hoffentlich machts der de Tag chli schöner und die daruffolgende Lerntäg.
+
+Zum Schluss wünsch ich dier fröhlichi Wiehnachte und schöns neus Jahr.Lern nid zviel über Wiehnachte, muss ja schliessli besser si als du ade Prüfige :)
+
+PS: mier hen gad gredet über Nic's Puztverhalte und i han erwähnt I muss na was mache bevor i hei gang. Dass isch das gsi.</p>
+
+    <!-- ✏️ TEXT HIER ÄNDERN: Unterschrift -->
+    <p class="sign" data-e="">Stay Strong und Alles Gueti, Andi</p>
+  </article>
+</main>
+
+<footer>
+  <!-- ✏️ TEXT HIER ÄNDERN: Fusszeile -->
+  <p data-e="1">Frohe Weihnachten und ein gutes neues Jahr</p>
+</footer>
+
+<div class="bar" id="bar">
+  <span>Klicke auf einen umrandeten Text, um ihn zu ändern.</span>
+  <button type="button" id="b-dl">index.html herunterladen</button>
+</div>
+
+</div>
+
+<script data-o="">
+{
+const $=id=>document.getElementById(id);
+const page=$('page');
+const pristine=page.cloneNode(true);
+
+// falling snow
+const r=(a,b)=>a+Math.random()*(b-a);
+document.querySelector('.snow').innerHTML=Array.from({length:70},()=>{const s=r(2,6).toFixed(1);return `<i style="left:${r(-5,100).toFixed(1)}%;width:${s}px;height:${s}px;opacity:${r(.45,.95).toFixed(2)};animation-duration:${r(9,20).toFixed(1)}s;animation-delay:-${r(0,20).toFixed(1)}s"></i>`}).join('');
+
+// Countdown bis Weihnachten (visitor's local time)
+function tick(){
+  const n=new Date(),y=n.getFullYear(),start=new Date(y,11,25),end=new Date(y,11,27);
+  const xmas=n>=start&&n<end;$('cd').classList.toggle('xmas',xmas);
+  if(xmas)return;
+  const ms=(n<start?start:new Date(y+1,11,25))-n;
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+  $('cd-d').textContent=d;$('l-d').textContent=d===1?'Tag':'Tage';
+  $('cd-h').textContent=h;$('l-h').textContent=h===1?'Stunde':'Stunden';
+  $('cd-m').textContent=m;$('l-m').textContent=m===1?'Minute':'Minuten';
+}
+tick();setInterval(tick,20000);
+
+// edit mode: add ?edit to the address, type, then download the new index.html
+if(/[?&]edit\b/.test(location.search)){
+  document.body.classList.add('editing');
+  const els=[...page.querySelectorAll('[data-e]')];
+  els.forEach(e=>{e.contentEditable='plaintext-only';if(e.contentEditable!=='plaintext-only')e.contentEditable='true'});
+  page.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.e==='1'){e.preventDefault();e.target.blur()}});
+  page.addEventListener('paste',e=>{
+    const t=e.target.closest&&e.target.closest('[data-e]');if(!t)return;
+    e.preventDefault();let s=e.clipboardData.getData('text/plain');
+    if(t.dataset.e==='1')s=s.replace(/\s*\n\s*/g,' ');
+    document.execCommand('insertText',false,s);
+  });
+  $('b-dl').addEventListener('click',()=>{
+    const c=pristine.cloneNode(true),vals=els.map(e=>e.innerText.replace(/\n+$/,''));
+    c.querySelectorAll('[data-e]').forEach((e,i)=>{e.textContent=vals[i]});
+    const head=[...document.head.querySelectorAll('[data-o]')].map(e=>e.outerHTML).join('\n');
+    const tail=[...document.body.querySelectorAll('script[data-o]')].map(e=>e.outerHTML).join('\n');
+    const html=`<!DOCTYPE html>\n<html lang="en">\n<head>\n${head}\n</head>\n<body>\n${c.outerHTML}\n\n${tail}\n</body>\n</html>\n`;
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  });
+}
+}
+</script>
+</body>
+</html>
