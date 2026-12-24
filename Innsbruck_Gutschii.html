@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" data-o="">
+<meta name="viewport" content="width=device-width, initial-scale=1" data-o="">
+<title data-o="">Ab uf Innsbruck!</title>
+<meta name="description" content="E Gschänk für mis Mami: e Reis uf Innsbruck." data-o="">
+<link rel="preconnect" href="https://fonts.googleapis.com" data-o="">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" data-o="">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&amp;family=Great+Vibes&amp;family=Nunito+Sans:wght@400;700;800&amp;display=swap" rel="stylesheet" data-o="">
+<style data-o="">
+:root{color-scheme:light;--green:#1f4a3b;--green2:#163629;--teal:#2a9a96;--rose:#c25a6e;--gold:#c9a04a;--ink:#24302b;--cream:#fbf6ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.7 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+[data-e]{white-space:pre-line}
+[data-e]:empty{display:none}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;background:var(--green);overflow:hidden;padding:clamp(48px,9vh,110px) 16px 130px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,36,30,.6),rgba(14,36,30,.18) 42%,transparent 60%);z-index:1}
+.hero>*{position:relative;z-index:2}
+.pre{font-size:clamp(16px,1.8vw,20px);letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:0;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(56px,11vw,140px);line-height:1;margin:.12em 0 .3em;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;padding:0;list-style:none}
+.chips li{background:rgba(20,50,40,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.4);border-radius:30px;padding:8px 18px;font-weight:700;font-size:16px}
+.down{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:26px;background:var(--rose);color:#fff;font-weight:800;white-space:nowrap;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.3)}
+.down:hover{background:#cf6a7d}
+.down svg{width:14px;height:14px}
+
+/* letter */
+.letter{padding:clamp(56px,9vw,110px) 16px clamp(40px,6vw,70px)}
+.card{max-width:760px;margin:0 auto;background:#fff;border-radius:18px;padding:clamp(34px,6vw,64px) clamp(24px,6vw,68px);box-shadow:0 18px 50px rgba(31,74,59,.14);outline:1.5px solid var(--gold);outline-offset:-12px}
+.card .mtn{display:block;width:110px;height:auto;margin:0 auto 14px}
+.card h2{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(36px,5vw,50px);line-height:1.1;color:var(--green);text-align:center;margin:0 0 26px}
+.card .text{margin:0}
+.card .sign{font-family:"Great Vibes",cursive;font-size:clamp(36px,5vw,46px);line-height:1.15;color:var(--rose);margin:30px 0 0;text-align:right}
+
+/* highlights */
+.tips{max-width:1000px;margin:0 auto;padding:10px 16px clamp(50px,8vw,90px)}
+.tips h3,.vsec h3{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(32px,4.5vw,44px);color:var(--green);text-align:center;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.tip{background:#fff;border-radius:14px;padding:22px 22px 20px;box-shadow:0 8px 24px rgba(31,74,59,.08);border-top:5px solid var(--teal)}
+.tip:nth-child(2){border-color:var(--rose)}.tip:nth-child(3){border-color:var(--gold)}.tip:nth-child(4){border-color:var(--green)}
+.tip h4{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:21px;line-height:1.25;margin:0 0 8px;color:var(--green)}
+.tip p{margin:0;font-size:16px;line-height:1.6}
+
+/* voucher = train ticket */
+.vsec{padding:0 16px clamp(70px,10vw,120px);background:linear-gradient(var(--cream),#eef3ee)}
+.vsec .lead{margin:-14px auto 32px;max-width:560px;text-align:center;color:#56655e}
+.ticket{max-width:720px;margin:0 auto;display:flex;background:#fff;border-radius:16px;box-shadow:0 22px 50px rgba(31,74,59,.2);overflow:hidden;position:relative}
+.ticket .main{flex:1;padding:26px 30px 24px}
+.ticket .stub{width:150px;flex:none;background:var(--green);color:#fff;padding:26px 18px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;border-left:3px dashed var(--cream);position:relative}
+.ticket .stub::before,.ticket .stub::after{content:"";position:absolute;left:-14px;width:26px;height:26px;border-radius:50%;background:#f3f6f0}
+.ticket .stub::before{top:-13px}.ticket .stub::after{bottom:-13px}
+.ticket .tag{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--rose);border-radius:4px;padding:4px 10px;margin:0}
+.ticket .route{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(24px,4vw,34px);color:var(--green);margin:14px 0 4px;line-height:1.2}
+.ticket .route svg{width:34px;height:18px;flex:none;color:var(--teal)}
+.ticket .what{margin:0 0 16px;font-weight:700;color:var(--teal)}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;padding-top:14px;border-top:1.5px solid #e4e9e2}
+.ticket dt{font-weight:800;color:#7b8a83;text-transform:uppercase;font-size:13px;letter-spacing:.1em;padding-top:3px}
+.ticket dd{margin:0;font-weight:700}
+.ticket .note{margin:14px 0 0;font-size:15px;color:#56655e}
+.stub .big{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:23px;line-height:1.1;margin:0}
+.stub small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.stub .code{font-family:ui-monospace,Consolas,monospace;font-size:13px;letter-spacing:.1em;margin:0}
+
+footer{background:var(--green2);color:#cfe0d6;text-align:center;padding:24px 16px;font-size:15px}
+footer p{margin:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Bearbeitä: Siite mit ?edit am Schluss vo de Adrässe uufmache */
+.bar{display:none}
+.editing .bar{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:calc(100% - 32px);background:#14231d;color:#fff;border-radius:28px;padding:6px 6px 6px 18px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:15px}
+.bar button{font:800 16px "Nunito Sans",system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:22px;border:0;cursor:pointer;background:var(--gold);color:#14231d}
+.editing [data-e]{outline:2px dashed var(--gold);outline-offset:5px;cursor:text}
+.editing [data-e]:focus{outline-style:solid}
+.editing [data-e]:empty{display:block;min-height:1.2em}
+
+@media(max-width:600px){body{font-size:17px}.hero img{object-position:30% 60%}.ticket{flex-direction:column}.ticket .stub{width:auto;flex-direction:row;align-items:center;gap:12px;border-left:0;border-top:3px dashed var(--cream);padding:16px 20px}.ticket .stub::before,.ticket .stub::after{display:none}.ticket .main{padding:22px 22px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="page">
+
+<header class="hero">
+  <img src="innsbruck.jpg" alt="Gmolts Bild vo Innsbruck a Wiehnachte: verschneiti farbigi Hüser am Inn mit Liechterchette, en chliine Wiehnachtsmärt bi de Steibrugg und hinne d'verschneit Nordkette">
+  <p class="pre" data-e="1">E GSCHÄNK FÜR MIS MAMI</p>
+  <h1 data-e="1">Innsbruck-Usflug 2027</h1>
+  <ul class="chips">
+    <li data-e="1">2 h 41 mit em Zug</li>
+    <li data-e="1">Altstadt &amp; Goldigs Dachl</li>
+    <li data-e="1">Berge vor de Huustüre</li>
+  </ul>
+  <a class="down" href="#brief">Lueg da
+    <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a>
+</header>
+
+<main>
+<section class="letter" id="brief">
+  <article class="card">
+    <svg class="mtn" viewBox="0 0 110 44" aria-hidden="true">
+      <path d="M4 40L34 10l14 14 16-20 42 36z" fill="#1f4a3b"></path>
+      <path d="M34 10l7 7-4 2-3-3-3 4-4-3zM64 4l8 10-4 3-4-4-4 5-4-4z" fill="#fff"></path>
+      <path d="M4 40h102" stroke="#c9a04a" stroke-width="2.5" stroke-linecap="round"></path>
+    </svg>
+    <!-- ✏️ TEXT ÄNDERE: Aarede -->
+    <h2 data-e="1">Liebs Mami</h2>
+    <!-- ✏️ TEXT ÄNDERE: Brief. Leerzeile zwüsched de Absätz blibed. -->
+    <p class="text" data-e="">Du hessch es endli gschafft din Guetschi izlöse, drum bechunsch gad de negscht. Dasmal han ich mich fürs nache Usland entschiede: 
+
+Innsbruck isch nach Bern die negschtglegeni Grosstadt (mier ignorieren Winterthur, wer wet scho nach Winterthur). Eifach erreihbar per Zug in 2h und 40min oder per Auto, falls du dini Angst vor Rückliechter agah wetsch. Zuesätzlich kennsch du dich im Östrichische wahrschinli nid so guet us wie ir Schweiz, was Innsbruck zumne attraktive Reiseziel macht. Au wenn du dete schumol gsi bisch mit mier.  
+
+Ilösbar am beste wieder afangs September, oder amne spontane Wucheend. 
+
+Zum Schluss wünschi der fröhlichi Wiehnachte und z'beste neue Jahr</p>
+    <!-- ✏️ TEXT ÄNDERE: Unterschrift -->
+    <p class="sign" data-e="1">Ganz vill Liebi, din Andreas</p>
+  </article>
+</section>
+
+<section class="tips" aria-labelledby="ttitle">
+  <h3 id="ttitle" data-e="1">Was dich erwartet</h3>
+  <div class="grid">
+    <div class="tip"><h4 data-e="1">Altstadt &amp; Goldigs Dachl</h4><p data-e="">Farbigi Hüser, chliini Gässli und s'berüehmte Dach mit 2'657 vergoldete Schindle.</p></div>
+    <div class="tip"><h4 data-e="1">Nordkette</h4><p data-e="">Mit de Bahn direkt us de Stadt uf über 2'200 Meter – mit Blick über d'Alpe.</p></div>
+    <div class="tip"><h4 data-e="1">Hofburg &amp; Hofgarte</h4><p data-e="">Kaiserlichi Pracht und en grosse Park zum Spaziere und Usruebe.</p></div>
+    <div class="tip"><h4 data-e="1">Bergisel</h4><p data-e="">D'Sprungschanze hoch über de Stadt, mit Café und Panorama.</p></div>
+  </div>
+</section>
+
+<section class="vsec" aria-labelledby="vtitle">
+  <h3 id="vtitle" data-e="1">Dis Gutschii</h3>
+  <div class="ticket">
+    <div class="main">
+      <p class="tag" data-e="1">GUTSCHII</p>
+      <div class="route"><span data-e="1">Mels</span>
+        <svg viewBox="0 0 34 18" aria-hidden="true"><path d="M2 9h28M23 2l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span data-e="1">Innsbruck Hbf</span></div>
+      <p class="what" data-e="1">E Reis uf Innsbruck · hin und retour</p>
+      <dl>
+        <dt>Für</dt><dd data-e="1">Mami</dd>
+        <dt>Vo</dt><dd data-e="1">Andi</dd>
+        <dt>Wänn</dt><dd data-e="1">Du bestimmsch</dd>
+        <dt>Klass</dt><dd data-e="1">2. Klass – mit vill Liebi</dd>
+      </dl>
+      <p class="note" data-e="">ilösbar bi mir – mier planed d'Reis zäme.</p>
+    </div>
+    <div class="stub">
+      <p class="big" data-e="1">Innsbruck</p>
+      <div><small>Gültig</small><span data-e="1">2027</span></div>
+      <p class="code" data-e="1">IBK · 24.12.2026</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <!-- ✏️ TEXT ÄNDERE: Fuesszeile -->
+  <p data-e="1">Fröhlichi Wiehnachte und es guets Neus!</p>
+</footer>
+
+<div class="bar" id="bar">
+  <span>Klick uf en umrandete Text zum ne ändere.</span>
+  <button type="button" id="b-dl">Neui Datei abelade</button>
+</div>
+
+</div>
+
+<script data-o="">
+{
+const $=id=>document.getElementById(id);
+const page=$('page');
+const pristine=page.cloneNode(true);
+
+// Bearbeitä: ?edit a d'Adrässe aahänke, Text tippe, dänn neui Datei abelade
+if(/[?&]edit\b/.test(location.search)){
+  document.body.classList.add('editing');
+  const els=[...page.querySelectorAll('[data-e]')];
+  els.forEach(e=>{e.contentEditable='plaintext-only';if(e.contentEditable!=='plaintext-only')e.contentEditable='true'});
+  page.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.e==='1'){e.preventDefault();e.target.blur()}});
+  page.addEventListener('paste',e=>{
+    const t=e.target.closest&&e.target.closest('[data-e]');if(!t)return;
+    e.preventDefault();let s=e.clipboardData.getData('text/plain');
+    if(t.dataset.e==='1')s=s.replace(/\s*\n\s*/g,' ');
+    document.execCommand('insertText',false,s);
+  });
+  $('b-dl').addEventListener('click',()=>{
+    const c=pristine.cloneNode(true),vals=els.map(e=>e.innerText.replace(/\n+$/,''));
+    c.querySelectorAll('[data-e]').forEach((e,i)=>{e.textContent=vals[i]});
+    const head=[...document.head.querySelectorAll('[data-o]')].map(e=>e.outerHTML).join('\n');
+    const tail=[...document.body.querySelectorAll('script[data-o]')].map(e=>e.outerHTML).join('\n');
+    const html=`<!DOCTYPE html>\n<html lang="de">\n<head>\n${head}\n</head>\n<body>\n${c.outerHTML}\n\n${tail}\n</body>\n</html>\n`;
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+    a.download=decodeURIComponent(location.pathname.split('/').pop())||'Innsbruck_Gutschii.html';
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  });
+}
+}
+</script>
+</body>
+</html>
