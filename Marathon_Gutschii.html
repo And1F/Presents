@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" data-o="">
+<meta name="viewport" content="width=device-width, initial-scale=1" data-o="">
+<title data-o="">Uf zum München Halbmarathon!</title>
+<meta name="description" content="E Gschänk für mini Schwöschter: en Startplatz am Halbmarathon München am 18. April 2027." data-o="">
+<link rel="preconnect" href="https://fonts.googleapis.com" data-o="">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" data-o="">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Caveat:wght@600&amp;family=Nunito+Sans:wght@400;700;800&amp;display=swap" rel="stylesheet" data-o="">
+<style data-o="">
+:root{color-scheme:light;--navy:#0c2550;--blue:#1d6fd6;--sky:#e8f1fc;--orange:#ff6a2b;--ink:#15213a;--cream:#fffaf3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.7 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+[data-e]{white-space:pre-line}
+[data-e]:empty{display:none}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;color:#fff;background:var(--navy);overflow:hidden;padding:clamp(44px,8vh,100px) clamp(18px,5vw,72px) 130px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 70%}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,22,52,.78),rgba(8,22,52,.35) 45%,transparent 70%),linear-gradient(rgba(8,22,52,.35),transparent 40%);z-index:1}
+.hero>:not(img):not(.down){position:relative;z-index:2;max-width:760px}
+.pre{display:inline-block;align-self:flex-start;font-weight:800;font-size:15px;letter-spacing:.14em;text-transform:uppercase;background:var(--orange);padding:6px 14px;border-radius:4px;margin:0}
+h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(64px,12vw,150px);line-height:.9;margin:.18em 0 .25em;letter-spacing:.01em;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);border-radius:30px;padding:8px 18px;font-weight:700;font-size:16px}
+.chips b{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.03em;margin-right:6px;color:#ffd2b8}
+.down{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:26px;background:var(--orange);color:#fff;font-weight:800;white-space:nowrap;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.35)}
+.down:hover{background:#ff7d45}
+.down svg{width:14px;height:14px}
+
+/* letter */
+.letter{padding:clamp(56px,9vw,110px) 16px clamp(40px,6vw,70px);background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(29,111,214,.05) 22px 44px),var(--cream)}
+.card{max-width:760px;margin:0 auto;background:#fff;border-radius:14px;padding:clamp(34px,6vw,64px) clamp(24px,6vw,68px);box-shadow:0 18px 50px rgba(12,37,80,.14);border-top:8px solid var(--blue)}
+.card .kick{font-family:"Bebas Neue",Impact,sans-serif;font-size:20px;letter-spacing:.12em;color:var(--orange);text-align:center;margin:0}
+.card h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(42px,6vw,60px);line-height:1;color:var(--navy);text-align:center;margin:4px 0 26px;letter-spacing:.02em}
+.card .text{margin:0}
+.card .sign{font-family:Caveat,cursive;font-size:clamp(34px,4.5vw,42px);line-height:1.15;color:var(--blue);margin:30px 0 0;text-align:right}
+
+/* voucher = start number */
+.vsec{padding:10px 16px clamp(70px,10vw,120px);text-align:center}
+.vsec h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(34px,5vw,46px);color:var(--navy);margin:0 0 30px;letter-spacing:.03em}
+.vsec .lead{margin:0 auto 34px;max-width:560px;color:#4a5874}
+.bib{position:relative;max-width:620px;margin:0 auto;background:#fff;border-radius:10px;box-shadow:0 22px 50px rgba(12,37,80,.22),0 0 0 1px rgba(12,37,80,.08);transform:rotate(-1.5deg);overflow:hidden;text-align:left}
+.bib .top{background:var(--blue);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 26px;font-family:"Bebas Neue",Impact,sans-serif;font-size:24px;letter-spacing:.08em}
+.bib .top span:last-child{color:#ffd2b8}
+.bib .num{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(84px,18vw,150px);line-height:1;color:var(--navy);text-align:center;margin:22px 0 2px;letter-spacing:.04em}
+.bib .what{text-align:center;font-weight:800;font-size:clamp(18px,2.6vw,22px);color:var(--orange);margin:0 24px 22px}
+.bib dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;padding:18px 30px;border-top:2px dashed #cfd9ea}
+.bib dt{font-weight:800;color:#6a7894;text-transform:uppercase;font-size:14px;letter-spacing:.08em;padding-top:3px}
+.bib dd{margin:0;font-weight:700}
+.bib .note{margin:0;padding:12px 30px 20px;font-size:15px;color:#4a5874}
+.bib .stripe{height:12px;background:repeating-linear-gradient(90deg,var(--navy) 0 30px,var(--orange) 30px 60px)}
+.pin{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--cream);box-shadow:inset 0 1px 3px rgba(0,0,0,.35);z-index:2}
+.pin.a{top:62px;left:12px}.pin.b{top:62px;right:12px}.pin.c{bottom:24px;left:12px}.pin.d{bottom:24px;right:12px}
+
+footer{background:var(--navy);color:#c8d6ee;text-align:center;padding:24px 16px;font-size:15px}
+footer p{margin:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* Bearbeitä: Siite mit ?edit am Schluss vo de Adrässe uufmache */
+.bar{display:none}
+.editing .bar{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:calc(100% - 32px);background:#101828;color:#fff;border-radius:28px;padding:6px 6px 6px 18px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:15px}
+.bar button{font:800 16px "Nunito Sans",system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:22px;border:0;cursor:pointer;background:var(--orange);color:#fff}
+.editing [data-e]{outline:2px dashed var(--orange);outline-offset:5px;cursor:text}
+.editing [data-e]:focus{outline-style:solid}
+.editing [data-e]:empty{display:block;min-height:1.2em}
+
+@media(max-width:600px){body{font-size:17px}.hero img{object-position:52% 70%}.bib{transform:none}.bib .top{font-size:19px;padding:12px 20px}.bib dl{padding:16px 22px}.bib .note{padding:10px 22px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="page">
+
+<header class="hero">
+  <img src="marathon.jpg" alt="Gmolts Bild: fröhlichi Läuferinne und Läufer mit Samichlauschappe jogged im Schnee dur de Münchner Wiehnachtsmärt vor de Frauechile">
+  <p class="pre" data-e="1">E GSCHÄNKLI FÜR MINI SCHWÖSCHTER</p>
+  <h1 data-e="1">DU, Ich, Münche und en Halbmarathon</h1>
+  <ul class="chips">
+    <li><b>21,1</b><span data-e="1">Kilometer</span></li>
+    <li><b>18. April</b><span data-e="1">2027</span></li>
+    <li><b>Start &amp; Ziel</b><span data-e="1">im Olympiapark</span></li>
+  </ul>
+  <a class="down" href="#brief">Lueg da
+    <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a>
+</header>
+
+<main>
+<section class="letter" id="brief">
+  <article class="card">
+    <p class="kick">Fröhlichi Wiehnachte</p>
+    <!-- ✏️ TEXT ÄNDERE: Aarede -->
+    <h2 data-e="1">Liebs Schwöschterli</h2>
+    <!-- ✏️ TEXT ÄNDERE: Brief. Leerzeile zwüsched de Absätz blibed. -->
+    <p class="text" data-e="">Du hesch scho paar mal mier es Chärtli gschriebe und I ha das jedesmal richtig cool gfunde. Drum hani denkt I mach das au mal, aber efach uf mini Art. Hoffe es gfallt dier :)
+
+Was i au amigs cool gfunde han, während üsere Kantizit,  isch mit dier go Jogge zgah. Hemer scho lang nüm gmacht und mömmer wieder afange, will dis Wiehnachtsgschenkli isch es Ticket füre Münchner Halbmarathon und du hesch nid so selbstsicher tönt, dass du das herebringsch. Dementsprechend wirsch du in min Trainigsplan ufgnah. Zuesätzlichi Trainingseinheite werden empfohle. 
+
+Witere Details wie Hotel, Reise und wie lang mön mer kläre und wär froh, wenn mier dass na vorem negschte Jahr mache chön. 
+
+Zum Schluss wünschi dier na schöni Wiehnachte und mer gseht sich spötistens am Sunntigmorge für de ersti Trainigslauf :)</p>
+    <!-- ✏️ TEXT ÄNDERE: Unterschrift -->
+    <p class="sign" data-e="1">Din Bro, Andreas </p>
+  </article>
+</section>
+
+<section class="vsec" aria-labelledby="vtitle">
+  <h3 id="vtitle" data-e="1">Din Guetschii</h3>
+  <div class="bib">
+    <i class="pin a"></i><i class="pin b"></i><i class="pin c"></i><i class="pin d"></i>
+    <div class="top"><span data-e="1">Gutschii</span><span data-e="1">Halbmarathon München 2027</span></div>
+    <p class="num" data-e="1">21,1 km</p>
+    <p class="what" data-e="1">1 Startplatz · Halbmarathon über 21,1 km</p>
+    <dl>
+      <dt>Für</dt><dd data-e="1">Susan</dd>
+      <dt>Vo</dt><dd data-e="1">Andi</dd>
+      <dt>Wänn</dt><dd data-e="1">Sunntig, 18. April 2027</dd>
+    </dl>
+    <p class="note" data-e="">ilösbar bi mir – mir planned d'Reis zemme.</p>
+    <div class="stripe"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <!-- ✏️ TEXT ÄNDERE: Fuesszeile -->
+  <p data-e="1">Fröhlichi Wiehnachte und es guets Neus!</p>
+</footer>
+
+<div class="bar" id="bar">
+  <span>Klick uf en umrandete Text zum ne ändere.</span>
+  <button type="button" id="b-dl">Neui Datei abelade</button>
+</div>
+
+</div>
+
+<script data-o="">
+{
+const $=id=>document.getElementById(id);
+const page=$('page');
+const pristine=page.cloneNode(true);
+
+// Bearbeitä: ?edit a d'Adrässe aahänke, Text tippe, dänn neui Datei abelade
+if(/[?&]edit\b/.test(location.search)){
+  document.body.classList.add('editing');
+  const els=[...page.querySelectorAll('[data-e]')];
+  els.forEach(e=>{e.contentEditable='plaintext-only';if(e.contentEditable!=='plaintext-only')e.contentEditable='true'});
+  page.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.e==='1'){e.preventDefault();e.target.blur()}});
+  page.addEventListener('paste',e=>{
+    const t=e.target.closest&&e.target.closest('[data-e]');if(!t)return;
+    e.preventDefault();let s=e.clipboardData.getData('text/plain');
+    if(t.dataset.e==='1')s=s.replace(/\s*\n\s*/g,' ');
+    document.execCommand('insertText',false,s);
+  });
+  $('b-dl').addEventListener('click',()=>{
+    const c=pristine.cloneNode(true),vals=els.map(e=>e.innerText.replace(/\n+$/,''));
+    c.querySelectorAll('[data-e]').forEach((e,i)=>{e.textContent=vals[i]});
+    const head=[...document.head.querySelectorAll('[data-o]')].map(e=>e.outerHTML).join('\n');
+    const tail=[...document.body.querySelectorAll('script[data-o]')].map(e=>e.outerHTML).join('\n');
+    const html=`<!DOCTYPE html>\n<html lang="de">\n<head>\n${head}\n</head>\n<body>\n${c.outerHTML}\n\n${tail}\n</body>\n</html>\n`;
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+    a.download=decodeURIComponent(location.pathname.split('/').pop())||'Marathon_Gutschii.html';
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  });
+}
+}
+</script>
+</body>
+</html>
